@@ -1,1 +1,48 @@
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP CONTROL</title>
+<style>
+body {
+  background: #080808;
+  color: #00ff66;
+  font-family: monospace;
+  text-align: center;
+  padding: 35px 15px;
+}
+h1 { font-size: 32px; }
+.card {
+  border: 1px solid #00ff66;
+  padding: 25px;
+  border-radius: 12px;
+}
+button {
+  background: #00ff66;
+  color: black;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 6px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>IP CONTROL</h1>
+<p>CYBERSECURITY LAB</p>
+<p>Laboratório de testes autorizados</p>
+<button onclick="testar()">TESTAR MEU IP</button>
+<p id="resultado">Aguardando teste...</p>
+</div>
+<script>
+async function testar() {
+  const r = await fetch("https://api.ipify.org?format=json");
+  const d = await r.json();
+  document.getElementById("resultado").textContent =
+    "Seu IP: " + d.ip;
+}
+</script>
+</body>
+</html>
